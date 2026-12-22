@@ -1,0 +1,643 @@
+:root {
+  --aena-green: #76a700;
+  --aena-green-dark: #5c8400;
+  --aena-lime: #a4d61e;
+  --aena-blue: #0077b6;
+  --bg-main: #0c0f12;
+  --bg-panel: #14191f;
+  --bg-row-even: #1a2129;
+  --bg-header-table: #1f2730;
+  --border-color: #2a3440;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --status-red: #ef4444;
+  --status-cyan: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Exo 2', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  padding: clamp(8px, 1.5vw, 24px);
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cycle-bar-track {
+  width: 100%;
+  height: 4px;
+  background: #1e262e;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cycle-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  transition: width 0.25s linear;
+}
+
+/* Cabeçalho Verde Aena Fluido */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  background: linear-gradient(90deg, var(--aena-green-dark) 0%, var(--aena-green) 100%);
+  color: #ffffff;
+  padding: clamp(12px, 1.8vw, 22px) clamp(14px, 2.2vw, 30px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+header.mode-embarque {
+  background: linear-gradient(90deg, #005f92 0%, var(--aena-blue) 100%);
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
+  min-width: 0;
+  flex: 1;
+}
+
+.aena-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 14px);
+  flex-shrink: 0;
+}
+
+.aena-wordmark {
+  font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-transform: lowercase;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.aena-divider {
+  width: 2px;
+  height: clamp(28px, 3vw, 42px);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.plane-icon {
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.airport-name {
+  font-size: clamp(0.72rem, 1vw, 1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+}
+
+.en-slash {
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.5vw, 1.45rem);
+  opacity: 0.9;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.clock {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(1.45rem, 2.4vw, 2.4rem);
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.28);
+  padding: clamp(4px, 0.8vw, 8px) clamp(12px, 1.5vw, 20px);
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* Barra de Controles */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #101419;
+  padding: 10px clamp(14px, 2.2vw, 30px);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.tv-mode {
+  padding: 0;
+}
+
+body.tv-mode .container {
+  max-width: 100%;
+}
+
+body.tv-mode .toolbar,
+body.tv-mode .col-actions {
+  display: none !important;
+}
+
+.btn {
+  font-family: 'Exo 2', Arial, sans-serif;
+  font-size: clamp(0.8rem, 0.95vw, 0.92rem);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: 0.15s;
+  touch-action: manipulation;
+}
+
+.btn:hover {
+  border-color: var(--aena-lime);
+  color: var(--aena-lime);
+}
+
+.btn.active {
+  background: #1e2933;
+  border-color: var(--aena-lime);
+  color: var(--aena-lime);
+}
+
+.btn-primary {
+  background: var(--aena-green);
+  color: #ffffff;
+  border-color: var(--aena-green);
+}
+
+.btn-primary:hover {
+  background: var(--aena-green-dark);
+  color: #ffffff;
+}
+
+/* Tabela FIDS Responsiva */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  flex: 1;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: var(--bg-header-table);
+  color: var(--text-secondary);
+  font-size: clamp(0.78rem, 0.95vw, 0.98rem);
+  font-weight: 700;
+  border-bottom: 2px solid var(--aena-green);
+}
+
+header.mode-embarque ~ .table-wrapper thead {
+  border-bottom-color: var(--aena-blue);
+}
+
+.th-en {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: clamp(0.72rem, 0.85vw, 0.88rem);
+}
+
+th, td {
+  padding: clamp(10px, 1.3vw, 18px) clamp(10px, 1.5vw, 22px);
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--bg-row-even);
+}
+
+tbody tr:hover {
+  background: #232c37;
+}
+
+/* Horários */
+.time-prev {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(1rem, 1.35vw, 1.45rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.time-real {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(0.98rem, 1.3vw, 1.4rem);
+  font-weight: 700;
+  color: var(--aena-lime);
+}
+
+.time-real.empty {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Companhia + Voo */
+.airline-cell {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.airline-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(82px, 8vw, 120px);
+  height: clamp(30px, 3vw, 44px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.airline-logo-box.bg-latam {
+  background-color: #0018ff;
+  padding: 2px 6px;
+}
+
+.airline-logo-box.bg-azul {
+  background-color: #eef6fc;
+}
+
+.airline-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.airline-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(82px, 8vw, 120px);
+  height: clamp(30px, 3vw, 44px);
+  border-radius: 4px;
+  background: #334155;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: clamp(0.72rem, 0.85vw, 0.9rem);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.flight-num {
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(0.98rem, 1.25vw, 1.35rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Cidade */
+.city-name {
+  font-size: clamp(0.98rem, 1.3vw, 1.4rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+}
+
+/* Portão e Esteira */
+.gate-box {
+  display: inline-block;
+  min-width: clamp(32px, 3vw, 46px);
+  text-align: center;
+  padding: 4px clamp(8px, 0.9vw, 12px);
+  background: #0b0e11;
+  border: 1px solid #3c4856;
+  border-radius: 3px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Status / Observações */
+.status {
+  display: inline-block;
+  padding: 5px clamp(9px, 1vw, 14px);
+  border-radius: 3px;
+  font-size: clamp(0.75rem, 0.9vw, 0.98rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-pousou {
+  background: var(--aena-green);
+  color: #ffffff;
+}
+
+.status-horario {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--status-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.status-proximo {
+  background: #facc15;
+  color: #0c0f12;
+  border: 1px solid #eab308;
+}
+
+.status-encerrado {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+}
+
+.status-atrasado {
+  background: var(--status-red);
+  color: #ffffff;
+  animation: blinkAena 1.6s infinite;
+}
+
+@keyframes blinkAena {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-right: 4px;
+  font-family: 'Exo 2', Arial, sans-serif;
+  font-size: 0.8rem;
+}
+
+.action-btn:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.action-btn.del:hover {
+  color: var(--status-red);
+  border-color: var(--status-red);
+}
+
+/* Rodapé Informativo Rolante */
+.aena-ticker {
+  display: flex;
+  align-items: center;
+  background: #101419;
+  border: 1px solid var(--border-color);
+  border-top: 2px solid var(--aena-green);
+  height: clamp(38px, 3.8vw, 52px);
+  overflow: hidden;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+header.mode-embarque ~ .aena-ticker {
+  border-top-color: var(--aena-blue);
+}
+
+.ticker-badge {
+  background: var(--aena-green);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: clamp(0.75rem, 0.9vw, 0.98rem);
+  letter-spacing: 0.8px;
+  padding: 0 clamp(12px, 1.5vw, 22px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+header.mode-embarque ~ .aena-ticker .ticker-badge {
+  background: var(--aena-blue);
+}
+
+.ticker-badge .th-en {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ticker-window {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.ticker-track {
+  display: inline-block;
+  padding-left: 100%;
+  font-size: clamp(0.85rem, 1vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  animation: aenaScroll 32s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-sep {
+  color: var(--aena-lime);
+  margin: 0 18px;
+  font-weight: 800;
+}
+
+@keyframes aenaScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Modal Responsivo */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+.modal {
+background: var(--bg-panel);
+border: 1px solid var(--border-color);
+border-top: 4px solid var(--aena-green);
+border-radius: 6px;
+width: 100%;
+max-width: 520px;
+padding: clamp(18px, 3vw, 26px);
+margin: auto;
+}
+.modal h2 {
+margin-bottom: 14px;
+font-size: 1.2rem;
+color: var(--aena-lime);
+}
+.form-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.form-group.full {
+grid-column: span 2;
+}
+label {
+font-size: 0.8rem;
+color: var(--text-muted);
+font-weight: 600;
+}
+input, select {
+width: 100%;
+background: #0b0e11;
+border: 1px solid var(--border-color);
+color: #ffffff;
+padding: 10px;
+border-radius: 4px;
+font-family: 'Exo 2', Arial, sans-serif;
+font-size: 16px; /* Evita zoom automático no iOS/Android */
+}
+.modal-footer {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+margin-top: 18px;
+}
+.tv-exit-hint {
+display: none;
+text-align: center;
+color: var(--text-muted);
+font-size: 0.78rem;
+padding: 8px 0;
+}
+body.tv-mode .tv-exit-hint {
+display: block;
+}
+/* =========================================================
+MEDIA PARA TABLETS E SMARTPHONES
+========================================================= */
+/* Tablets e telas médias (até 900px) */
+@media (max-width: 900px) {
+.toolbar {
+flex-direction: column;
+align-items: stretch;
+}
+.btn-group {
+width: 100%;
+justify-content: space-between;
+}
+.btn-group .btn {
+flex: 1 1 auto;
+text-align: center;
+}
+}
+/* Smartphones (até 600px) */
+@media (max-width: 600px) {
+header {
+flex-direction: column;
+align-items: flex-start;
+}
+.header-right {
+width: 100%;
+justify-content: space-between;
+border-top: 1px solid rgba(255, 255, 255, 0.22);
+padding-top: 10px;
+}
+.clock {
+margin-left: auto;
+}
+.plane-icon {
+display: none;
+}
+/* Transforma o modal em coluna única no celular */
+.form-grid {
+grid-template-columns: 1fr;
+}
+.form-group.full {
+grid-column: span 1;
+}
+.modal-footer {
+flex-direction: column-reverse;
+}
+.modal-footer .btn {
+width: 100%;
+padding: 12px;
+}
+.ticker-badge .th-en {
+display: none;
+}
+}

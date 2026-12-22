@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aeroporto de São Bernardo do Campo — Painel de Voos Aena</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="cycle-bar-track">
+      <div class="cycle-bar-fill" id="cycle-bar"></div>
+    </div>
+
+    <!-- Cabeçalho Padrão Aena -->
+    <header id="main-header">
+      <div class="title-group">
+        <div class="aena-brand">
+          <span class="aena-wordmark">aena</span>
+          <span class="aena-divider"></span>
+        </div>
+        <span class="plane-icon" id="mode-icon">🛬</span>
+        <div>
+          <div class="airport-name">Aeroporto de São Bernardo do Campo</div>
+          <h1 id="mode-title">Chegadas <span class="en-slash">/ Arrivals</span></h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="clock" id="clock">00:00</div>
+      </div>
+    </header>
+
+    <!-- Barra de Controles (oculta no Modo TV) -->
+    <div class="toolbar">
+      <div class="btn-group">
+        <button class="btn active" id="btn-desembarque" onclick="setMode('desembarque')">🛬 Chegadas</button>
+        <button class="btn" id="btn-embarque" onclick="setMode('embarque')">🛫 Partidas</button>
+        <button class="btn active" id="btn-autocycle" onclick="toggleAutoCycle()">🔄 Alternância Auto: ON</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="openFlightModal()">+ Adicionar Voo</button>
+        <button class="btn" onclick="resetDefault()">Limpar Painel</button>
+        <button class="btn" onclick="toggleTVMode()">🖥️ Modo TV</button>
+      </div>
+    </div>
+
+    <!-- Tabela FIDS Padrão Aena -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Previsto <span class="th-en">/ Sched.</span></th>
+            <th id="col-real-header">Estimado <span class="th-en">/ Est.</span></th>
+            <th>Companhia / Voo <span class="th-en">/ Flight</span></th>
+            <th id="col-city-header">Procedência <span class="th-en">/ Origin</span></th>
+            <th>Portão <span class="th-en">/ Gate</span></th>
+            <th id="col-bag-header">Esteira <span class="th-en">/ Belt</span></th>
+            <th>Observações <span class="th-en">/ Remarks</span></th>
+            <th class="col-actions">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="flights-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Rodapé Informativo Rolante (Padrão Aena) -->
+    <footer class="aena-ticker">
+      <div class="ticker-badge">AVISOS <span class="th-en">/ NOTICES</span></div>
+      <div class="ticker-window">
+        <div class="ticker-track">
+          <span>Aeroporto de São Bernardo do Campo: mantenha seus pertences sempre sob sua supervisão.</span>
+          <span class="ticker-sep">•</span>
+          <span><em>Do not leave your belongings unattended at any time.</em></span>
+          <span class="ticker-sep">•</span>
+          <span>Apresente-se no portão de embarque com antecedência mínima de 40 minutos.</span>
+          <span class="ticker-sep">•</span>
+          <span><em>Please proceed to your boarding gate at least 40 minutes prior to departure.</em></span>
+          <span class="ticker-sep">•</span>
+          <span>Consulte os monitores para atualizações de portões e esteiras de bagagem.</span>
+          <span class="ticker-sep">•</span>
+          <span><em>Check flight information displays for gate and baggage belt updates.</em></span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="tv-exit-hint">Pressione ESC para sair do Modo TV</div>
+  </div>
+
+  <!-- Modal Adicionar / Editar Voo -->
+  <div class="modal-backdrop" id="flight-modal">
+    <div class="modal">
+      <h2 id="modal-title">Adicionar Voo</h2>
+      <form id="flight-form" onsubmit="saveFlight(event)">
+        <input type="hidden" id="edit-index" value="-1" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="f-tipo">Painel</label>
+            <select id="f-tipo">
+              <option value="desembarque">Chegadas (Desembarque)</option>
+              <option value="embarque">Partidas (Embarque)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-voo">Companhia e Nº Voo</label>
+            <input type="text" id="f-voo" placeholder="Ex: GOL 1422" required />
+          </div>
+          <div class="form-group">
+            <label for="f-cidade">Cidade (Origem ou Destino)</label>
+            <input type="text" id="f-cidade" placeholder="Ex: Rio de Janeiro" required />
+          </div>
+          <div class="form-group">
+            <label for="f-prev">Horário Previsto</label>
+            <input type="time" id="f-prev" required />
+          </div>
+          <div class="form-group">
+            <label for="f-real">Horário Real / Estimado</label>
+            <input type="time" id="f-real" />
+          </div>
+          <div class="form-group">
+            <label for="f-portao">Portão</label>
+            <input type="text" id="f-portao" placeholder="Ex: 1" required />
+          </div>
+          <div class="form-group">
+            <label for="f-esteira">Esteira (ou Check-in)</label>
+            <input type="text" id="f-esteira" placeholder="Ex: 1" required />
+          </div>
+          <div class="form-group full">
+            <label for="f-status">Observações / Status</label>
+            <select id="f-status">
+              <option value="No horário">No horário</option>
+              <option value="Embarque Próximo">Embarque Próximo</option>
+              <option value="Embarque Imediato">Embarque Imediato</option>
+              <option value="Última Chamada">Última Chamada</option>
+              <option value="Embarque Encerrado">Embarque Encerrado</option>
+              <option value="Pousou / Desembarque">Pousou / Desembarque</option>
+              <option value="Atrasado">Atrasado</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Voo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
